@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitara Budju | Software Engineer - Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ======================================================= */
+/* GLOBAL RESET & FONT */
+/* ======================================================= */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+html,body{height:100%;scroll-behavior:smooth;color:#fff;position:relative;overflow-x:hidden;background-color: #000;} /* Ajout d'un background de secours */
+a{color:inherit;text-decoration:none;}
+
+/* ======================================================= */
+/* MATRIX BACKGROUND */
+/* ======================================================= */
+#matrix {
+position: fixed;
+top: 0;
+left: 0;
+z-index: 0;
+opacity: 0.8; /* Légèrement moins opaque pour la lisibilité */
+}
+
+/* ======================================================= */
+/* HEADER & SOCIAL LINKS */
+/* ======================================================= */
+header{
+  text-align:center;padding:40px 16px;
+  background: rgba(0,0,0,0.75);border-radius:12px;margin:20px auto;
+  position:relative;z-index:1;
+  transition:.5s;
+}
+body.light header{background:rgba(245,245,245,0.85);}
+header .logo{
+  width:120px;height:120px;border-radius:50%;
+  border:3px solid #ffd700;margin-bottom:12px;animation:floatLogo 4s ease-in-out infinite;
+  object-fit:cover;
+}
+@keyframes floatLogo{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+header h1{font-size:2.2rem;margin-bottom:8px;color:#ffd700;}
+body.light header h1{color:#ff8c00;}
+header p{font-weight:300;color:rgba(255,255,255,0.85);margin-bottom:20px;}
+body.light header p{color:rgba(0,0,0,0.8);}
+.social-links{display:flex;justify-content:center;gap:20px;}
+.social-links a{font-size:1.5rem;transition:.3s;}
+.social-links a:hover{color:#00ff00;transform:translateY(-3px);}
+
+header p{
+  color:rgba(255,255,255,0.8);
+  font-weight:300;
+  margin-bottom: 20px;
+  animation:fadeInUp 1.2s ease forwards;
+  opacity:0;
+}
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+.social-links a {
+  font-size: 1.5rem;
+  color: #fff;
+  transition: color 0.3s, transform 0.3s;
+}
+.social-links a:hover {
+  color: #00ff00; /* Vert Matrix au survol */
+  transform: translateY(-3px);
+}
+
+/* ======================================================= */
+/* NAV */
+/* ======================================================= */
+nav{
+display:flex;justify-content:center;gap:14px;
+padding:12px;
+background: rgba(0,0,0,0.8); /* Plus opaque pour la lisibilité et l'effet sticky */
+border-radius:12px;
+backdrop-filter:blur(5px);
+margin:20px;
+position:sticky;top:12px;z-index:100;
+overflow-x: auto;
+}
+nav a{font-weight:600;position:relative;padding:6px 10px;transition:.25s; white-space: nowrap;}
+nav a:hover{color:#00ff00;transform:translateY(-2px);} /* Vert Matrix au survol */
+nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:3px;background:#ffd700;border-radius:2px;} 
+
+/* ======================================================= */
+/* SECTIONS & TITRES */
+/* ======================================================= */
+section{
+position: relative;
+z-index:1;
+background: rgba(0,0,0,0.7); /* Fond de section plus opaque */
+border-radius: 12px;
+padding:40px 10%;
+margin:20px;
+}
+section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #ffd700; 
+    border-bottom: 2px solid rgba(0, 255, 0, 0.3); /* Ligne de séparation verte */
+    padding-bottom: 10px;
+}
+.text-block, .module, .project-card, .about-content, form{ /* Ajout de 'form' */
+background: rgba(0,0,0,0.4);
+border-radius:12px;
+padding:18px;
+box-shadow:0 6px 18px rgba(0,0,0,0.5);
+color:#fff;
+}
+.text-block{
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* ======================================================= */
+/* MODULES (COMPÉTENCES) */
+/* ======================================================= */
+.modules{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:10px;
+}
+.module{text-align:center;transition:transform .35s,box-shadow .35s,background .35s;position:relative;overflow:hidden;opacity:0;transform:translateY(20px);}
+.module i{font-size:2rem;margin-bottom:10px;display:block;color:#00ff00;} /* Icones en vert Matrix */
+.module h3{font-size:1.05rem;margin-bottom:6px;color:#ffd700;}
+.module p{font-size:.92rem;color:rgba(255,255,255,0.85);}
+.module:hover{transform:translateY(-10px) scale(1.03);box-shadow:0 15px 35px rgba(0,0,0,0.55);background:rgba(0, 255, 0, 0.05);} /* Effet vert léger au survol */
+
+/* ======================================================= */
+/* ABOUT */
+/* ======================================================= */
+.about-section{background:none;text-align:justify;padding:0;}
+.about-content{
+  padding: 30px;
+  line-height: 1.8;
+  opacity: 0; /* Ajout d'une opacité initiale pour l'animation */
+  transform: translateY(20px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+.about-content h1{
+  font-size: 1.6rem;
+  margin-bottom: 15px;
+  color: #ffd700;
+}
+.about-footer{
+  margin-top:25px;
+  text-align:center;
+  font-style:italic;
+  color:#f1f1f1;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ======================================================= */
+/* SERVICES / PROJECTS / PORTFOLIO */
+/* ======================================================= */
+#services .projects, #portfolio .projects, #testimonials .projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:18px;
+}
+.project-card{transition:.35s;opacity:0;transform:translateY(20px); border-left: 3px solid #00ff00; padding: 25px;} /* Ajout d'une barre de couleur + plus de padding */
+.project-card h3{margin-bottom:10px;color:#ffd700;}
+.project-card p{font-size:.95rem;color:#eaeaea;margin-bottom:15px; line-height: 1.5;}
+.project-card a{display:inline-block;padding:8px 16px;background:#ffd700;color:#000;border-radius:6px;font-weight:600;transition:.25s;} /* Couleur de texte noire pour contraste */
+.project-card a:hover{background:#00ff00;color:#000; transform: translateY(-2px);} /* Couleur verte au survol */
+
+/* ======================================================= */
+/* FORMULAIRE DE CONTACT */
+/* ======================================================= */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+form label {
+    font-weight: 500;
+    color: #ffd700;
+}
+form input, form textarea {
+    padding: 12px;
+    border: 1px solid rgba(0, 255, 0, 0.3); /* Bordure verte Matrix */
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+form input:focus, form textarea:focus {
+    outline: none;
+    border-color: #00ff00;
+}
+form button {
+    padding: 12px 25px;
+    background: #00ff00; /* Bouton Vert Matrix */
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+    margin-top: 10px;
+}
+form button:hover {
+    background: #ffd700; /* Or au survol */
+    transform: translateY(-2px);
+}
+
+/* ======================================================= */
+/* FOOTER & CONTACT */
+/* ======================================================= */
+footer{
+padding:20px;text-align:center;color:rgba(255,255,255,0.8);font-size:.95rem;
+background: rgba(0,0,0,0.7);border-radius:12px;margin:20px;
+}
+#contact .text-block a {
+  font-weight: 600;
+  color: #00ff00; /* Liens Vert Matrix dans le texte */
+}
+#contact .text-block a:hover {
+  text-decoration: underline;
+  color: #ffd700;
+}
+
+/* ======================================================= */
+/* ANIMATIONS */
+/* ======================================================= */
+@keyframes fadeInDown{0%{opacity:0;transform:translateY(-20px);}100%{opacity:1;transform:translateY(0);}}
+@keyframes fadeInUp{0%{opacity:0;transform:translateY(20px);}100%{opacity:1;transform:translateY(0);}}
+
+/* ======================================================= */
+/* MEDIA QUERIES (pour petits écrans) */
+/* ======================================================= */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+    section {
+        padding: 30px 5%; 
+    }
+    nav {
+        justify-content: flex-start; /* Aligner à gauche sur mobile */
+    }
+    .about-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<header>
+  <img class="logo" src="kitara.jpg" alt="Logo Kit Code"> 
+  <h1 id="welcome-text">Kitara Budju | Software Engineer</h1>
+  <p id="subtitle-text">Full Stack Developer & Formateur | Fondateur de Kit Code, la communauté de développeurs en Afrique.</p>
+
+  <div class="social-links">
+    <a href="https://www.linkedin.com/in/kitara-budju-4ba40a384" target="_blank" title="Mon Profil LinkedIn"><i class="fab fa-linkedin"></i></a> 
+    <a href="https://github.com/kitarabudju4-prog" target="_blank" title="Mon Profil GitHub"><i class="fab fa-github"></i></a>
+    <a href="https://www.instagram.com/kita_rabudju?igsh=MWEzcWkyemQ3MmdhYw%3D%3D&utm_source=qr" target="_blank" title="Ma Page Kita Ra Budju"><i class="fab fa-instagram"></i></a>
+  </div>
+</header>
+
+<nav>
+  <a href="#apropos" class="active">À Propos</a>
+  <a href="#competences">Compétences</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#services">Services</a>
+  <a href="#testimonials">Témoignages</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="apropos">
+  <div class="about-section">
+    <div class="about-content">
+      <h1>Mon Parcours et Ma Mission</h1>
+      <p>
+        Je suis <strong>Kitara Budju</strong>, un *Software Engineer Full Stack* passionné par la conception et l'optimisation d'applications web et mobiles robustes. Mon expertise couvre l'ensemble de la stack, des interfaces utilisateur dynamiques au développement d'API sécurisées.<br><br>
+        En parallèle, je suis <strong>Formateur & Mentor à l’Académie du Code 🧑‍💻</strong>, où j’ai pour mission d'accompagner la prochaine vague de développeurs. J'y enseigne la patience, la persévérance, et l'art de transformer des idées complexes en solutions concrètes.<br><br>
+        Avec plus de <strong>554 000 abonnés</strong> sur ma page <em>Kita Ra Budju</em>, j'utilise cette plateforme comme un levier pour inspirer l'innovation, partager ma passion pour la technologie et démocratiser le code sur le continent africain.
+      </p>
+      <div class="about-footer">
+        🚀 *Ma valeur ajoutée :* Expertise technique éprouvée couplée à une forte capacité à former et inspirer.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <h2>🛠 Compétences Techniques</h2>
+  <div class="modules">
+    <div class="module"><i class="fab fa-react"></i><h3>React / Vue</h3><p>Front-end JS moderne</p></div>
+    <div class="module"><i class="fab fa-node-js"></i><h3>Node.js</h3><p>Backend & API (Express)</p></div>
+    <div class="module"><i class="fab fa-python"></i><h3>Python</h3><p>Django / Flask</p></div>
+    <div class="module"><i class="fab fa-php"></i><h3>Laravel / PHP</h3><p>Frameworks Backend</p></div> 
+    
+    <div class="module"><i class="fas fa-mobile-alt"></i><h3>Flutter / Dart</h3><p>Multiplateformes</p></div>
+    <div class="module"><i class="fab fa-reacteurope"></i><h3>React Native</h3><p>Développement Mobile JS</p></div>
+
+    <div class="module"><i class="fab fa-git-alt"></i><h3>Git / GitHub</h3><p>Version control</p></div>
+    <div class="module"><i class="fas fa-database"></i><h3>SQL / NoSQL</h3><p>PostgreSQL, MongoDB</p></div>
+    <div class="module"><i class="fas fa-robot"></i><h3>ML & Data</h3><p>TensorFlow, SciPy</p></div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <h2>📂 Portfolio : Mes Réalisations Clés</h2>
+  <div class="projects">
+    <div class="project-card">
+      <h3>Plateforme E-learning (SaaS)</h3>
+      <p>Conception Full Stack d'une plateforme de formation en ligne avec gestion des abonnements et suivi des progrès.</p>
+      <p><strong>Stack :</strong> *React, Node.js, PostgreSQL*</p>
+      <a href="#" target="_blank">Voir le projet</a>
+    </div>
+    <div class="project-card">
+      <h3>Application de Finance Mobile</h3>
+      <p>Développement d'une application mobile multiplateforme pour la gestion budgétaire personnelle.</p>
+      <p><strong>Stack :</strong> *Flutter/Dart, Firebase*</p>
+      <a href="#" target="_blank">Voir le code (GitHub)</a>
+    </div>
+    <div class="project-card">
+      <h3>API d'Inventaire en Temps Réel</h3>
+      <p>Création d'une API REST performante et sécurisée pour la synchronisation des stocks d'une grande chaîne de magasins.</p>
+      <p><strong>Stack :</strong> *Python/Django, Redis*</p>
+      <a href="#" target="_blank">Détails de l'étude de cas</a>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <h2>💼 Ce Que Je Propose</h2>
+  <div class="projects">
+    <div class="project-card">
+      <h3>Développement Web Sur Mesure</h3>
+      <p>Création de plateformes web complètes (SaaS, E-commerce, Vitrine) axées sur la *performance, la sécurité et un SEO optimisé*.</p>
+      <a href="#contact">Démarrer un projet</a>
+    </div>
+    <div class="project-card">
+      <h3>Applications Mobile Natives</h3>
+      <p>Conception et déploiement d'applications pour iOS et Android avec une *interface utilisateur intuitive (UX/UI)* et des performances garanties.</p>
+      <a href="#contact">Démarrer un projet</a>
+    </div>
+    <div class="project-card">
+      <h3>Consulting & Formation Technique</h3>
+      <p>Accompagnement de vos équipes, audit de code, et *formation personnalisée* sur les frameworks modernes (React, Node, Python).</p>
+      <a href="#contact">Demander une consultation</a>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <h2>🗣 Témoignages Clients</h2>
+  <div class="projects">
+    <div class="project-card">
+      <h3>Marie D. (CEO, Startup Tech)</h3>
+      <p>"Kitara a transformé notre idée en un site web incroyable. Son expertise Node.js a permis un backend rapide et sécurisé."</p>
+    </div>
+    <div class="project-card">
+      <h3>Jean P. (Directeur Marketing)</h3>
+      <p>"L'application mobile (Flutter) est d'une fluidité et d'une intuitivité exceptionnelles. Le projet livré avec qualité et rapidité."</p>
+    </div>
+    <div class="project-card">
+      <h3>Sophie T. (Chef de Projet)</h3>
+      <p>"Au-delà du développement, son approche en formation a permis à notre équipe junior de monter rapidement en compétence. Un vrai mentor."</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>📞 Me Contacter</h2>
+  <div class="text-block" style="text-align: center; margin-bottom: 20px;">
+    <p style="margin-bottom: 10px;">Je suis disponible pour de nouveaux défis et opportunités de collaboration.</p>
+    <p style="margin-bottom: 15px;">Email : <strong><a href="mailto:Kitarabudju4@gmail.com">Kitarabudju4@gmail.com</a></strong></p>
+    <div class="social-links" style="margin-top: 20px;">
+      <a href="https://www.linkedin.com/in/kitara-budju-4ba40a384" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a> — 
+      <a href="https://github.com/kitarabudju4-prog" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+    </div>
+  </div>
+  
+  <form action="mailto:Kitarabudju@4gmail.com" method="post" enctype="text/plain" class="text-block">
+    <p style="text-align: center; color: #00ff00; font-weight: 600;">Envoyez-moi un message directement :</p>
+    <label for="name">Nom / Organisation :</label>
+    <input type="text" id="name" name="name" required>
+    
+    <label for="email">Votre Email :</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="subject">Objet :</label>
+    <input type="text" id="subject" name="subject" required>
+
+    <label for="message">Message :</label>
+    <textarea id="message" name="message" rows="5" required></textarea>
+
+    <button type="submit">Envoyer le Message</button>
+  </form>
+</section>
+
+<footer>
+  &copy; 2025 Kitara Budju | Fait avec passion pour le Code.
+</footer>
+
+<script>
+// ===== ANIMATIONS AU SCROLL =====
+const modules = document.querySelectorAll('.module');
+const projects = document.querySelectorAll('.project-card');
+const aboutContent = document.querySelector('.about-content');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.15});
+
+modules.forEach(m=>observer.observe(m));
+projects.forEach(p=>observer.observe(p));
+if (aboutContent) observer.observe(aboutContent); 
+
+
+// Gestion de l'état "active" dans la nav
+document.querySelectorAll('nav a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        document.querySelectorAll('nav a').forEach(link => {
+            link.classList.remove('active');
+        });
+        this.classList.add('active');
+    });
+});
+
+// Gestion de la classe active au chargement de la page et au scroll
+function setActiveNav() {
+    const sections = document.querySelectorAll('section');
+    let current = '';
+
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 150; 
+        if (window.scrollY >= sectionTop) {
+            current = section.getAttribute('id');
+        }
+    });
+
+    document.querySelectorAll('nav a').forEach(link => {
+        link.classList.remove('active');
+        if (link.href.includes(current)) {
+            link.classList.add('active');
+        }
+    });
+}
+window.addEventListener('scroll', setActiveNav);
+document.addEventListener('DOMContentLoaded', setActiveNav);
+
+
+// ===== MATRIX EFFECT AMÉLIORÉ avec requestAnimationFrame =====
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+const letters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ"; 
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+const drops = Array(Math.floor(columns)).fill(1);
+
+function draw() {
+  ctx.fillStyle = "rgba(0, 0, 0, 0.08)"; 
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+  ctx.fillStyle = "#00ff00";
+  ctx.font = fontSize + "px monospace";
+  
+  for (let i = 0; i < drops.length; i++) {
+    const text = letters.charAt(Math.floor(Math.random() * letters.length));
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+    
+    if (drops[i] * fontSize > canvas.height && Math.random() > 0.98) {
+      drops[i] = 0;
+    }
+    drops[i]++; 
+  }
+  requestAnimationFrame(draw);
+}
+
+draw();
+
+window.addEventListener("resize", () => {
+  canvas.height = window.innerHeight;
+  canvas.width = window.innerWidth;
+});
+</script>
+
+</body>
+</html>
